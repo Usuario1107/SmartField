@@ -1,0 +1,409 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+---
+
+<Layout title="Sensores - Sistema IoT">
+<Navigation />
+
+<main id="mainContainer" class="px-4 py-6 pb-20 transition-colors duration-700">
+    <div class="text-center mb-6">
+        <div class="text-5xl mb-3">📊</div>
+        <h1 class="text-2xl md:text-3xl font-bold text-gray-900 mb-2">
+            Sensores
+        </h1>
+    </div>
+
+    <div id="alertaNotificacion" class="fixed top-4 right-4 z-50 hidden"></div>
+
+    <div class="max-w-lg mx-auto space-y-4">
+        <div>
+            <p class="text-xs text-gray-500 mb-2 font-medium">Estado del Dispositivo</p>
+            <div id="connectionStatus" class="bg-green-50 border border-green-200 rounded-xl p-4 text-center">
+                <div class="flex items-center justify-center space-x-2">
+                    <span class="text-2xl">✓</span>
+                    <span class="text-green-700 text-base font-semibold">Conectado</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+            <div>
+                <p class="text-xs text-gray-500 mb-2 font-medium text-center">Modo</p>
+                <div id="modeBadge" class="bg-blue-50 border border-blue-200 rounded-xl p-3 text-center">
+                    <div class="flex flex-col items-center space-y-1">
+                        <span class="text-xl">🤖</span>
+                        <span class="text-blue-700 text-sm font-semibold">Automático</span>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <p class="text-xs text-gray-500 mb-2 font-medium text-center">Fuente</p>
+                <div id="sourceBadge" class="bg-purple-50 border border-purple-200 rounded-xl p-3 text-center">
+                    <div class="flex flex-col items-center space-y-1">
+                        <span class="text-xl">⚡</span>
+                        <span class="text-purple-700 text-sm font-semibold">Externa</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-span-2 md:col-span-1 flex justify-center">
+                <div class="w-full md:w-auto">
+                    <p class="text-xs text-gray-500 mb-2 font-medium text-center">Agua</p>
+                    <div id="waterLevel" class="bg-green-50 border border-green-200 rounded-xl p-3 max-w-[200px] md:max-w-none mx-auto">
+                        <div class="flex flex-col items-center space-y-1">
+                            <span class="text-2xl">💦</span>
+                            <span class="text-green-700 text-sm font-semibold">Hay Agua</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="border-t border-gray-200 pt-4">
+            <p class="text-xs text-gray-500 mb-3 font-medium text-center">Datos de Sensores</p>
+        </div>
+
+        <div class="space-y-4">
+            <div class="bg-gradient-to-br from-red-50 to-orange-50 border-2 border-red-200 p-5 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02]">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white p-3 rounded-xl shadow-md">
+                            <span class="text-3xl">🌡️</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-base">Temperatura del Aire</h3>
+                            <p class="text-xs text-gray-600">Ambiente</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-3xl font-black text-red-600" id="temp_aire">--°C</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-blue-50 to-cyan-50 border-2 border-blue-200 p-5 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02]">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white p-3 rounded-xl shadow-md">
+                            <span class="text-3xl">💧</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-base">Humedad del Aire</h3>
+                            <p class="text-xs text-gray-600">Ambiente</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-3xl font-black text-blue-600" id="hum_aire">--%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-green-50 to-emerald-50 border-2 border-green-200 p-5 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02]">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white p-3 rounded-xl shadow-md">
+                            <span class="text-3xl">🌱</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-base">Humedad del Suelo</h3>
+                            <p class="text-xs text-gray-600">Tierra</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-3xl font-black text-green-600" id="hum_suelo">--%</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-gradient-to-br from-yellow-50 to-amber-50 border-2 border-yellow-200 p-5 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-[1.02]">
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-white p-3 rounded-xl shadow-md">
+                            <span class="text-3xl">💡</span>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-gray-800 text-base">Luminosidad</h3>
+                            <p class="text-xs text-gray-600">Luz ambiental</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-3xl font-black text-yellow-600" id="luz">-- %</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="bg-blue-50 p-3 rounded-lg border border-blue-100 mt-6">
+            <p class="text-xs text-gray-600 text-center">
+                ℹ️ Los datos se actualizan automáticamente con su dispositivo IoT.
+            </p>
+        </div>
+    </div>
+    <!-- Badge de Beta -->
+    <div class="mt-6 text-center">
+      <span class="inline-block bg-yellow-100 text-yellow-800 text-xs font-semibold px-4 py-2 rounded-full">
+        🚧 VERSIÓN BETA
+      </span>
+    </div>
+</main>
+</Layout>
+
+<script>
+  import { leerSensores, leerEstadoGeneral } from '../app/read.js';
+  import { actualizarCampoEstadoGeneral } from '../app/write.js';
+
+  interface SensoresData {
+    temp_aire: number;
+    hum_aire: number;
+    hum_suelo: number;
+    nivel_agua: number;
+    luz: number;
+  }
+
+  interface EstadoGeneralData {
+    marca_tiempo: number;
+    modo_auto: boolean;
+    estado: string;
+    fecha_offline: string;
+    fuente: string;
+  }
+
+  let estadoAnterior: string | null = null;
+  let nivelAguaAnterior: number | null = null;
+
+  function obtenerFecha(): string {
+    const ahora = new Date();
+    const boliviaOffset = -4 * 60;
+    const offsetLocal = ahora.getTimezoneOffset();
+    const offsetTotal = offsetLocal + boliviaOffset;
+    const boliviaTime = new Date(ahora.getTime() - (offsetTotal * 60 * 1000));
+    
+    const año = boliviaTime.getFullYear();
+    const mes = String(boliviaTime.getMonth() + 1).padStart(2, '0');
+    const dia = String(boliviaTime.getDate()).padStart(2, '0');
+    const hora = String(boliviaTime.getHours()).padStart(2, '0');
+    const minutos = String(boliviaTime.getMinutes()).padStart(2, '0');
+    
+    return `${año}-${mes}-${dia},${hora}:${minutos}`;
+  }
+
+  async function escribirFechaOffline(): Promise<void> {
+    const fecha = obtenerFecha();
+    await actualizarCampoEstadoGeneral('fecha_offline', fecha);
+    updateConnectionStatus('offline', fecha);
+  }
+
+  function mostrarAlerta(tipo: 'offline' | 'sinAgua'): void {
+    const alerta = document.getElementById('alertaNotificacion');
+    if (!alerta) return;
+
+    if (tipo === 'offline') {
+      alerta.className = 'fixed top-4 right-4 z-50 bg-red-500 text-white px-6 py-4 rounded-lg shadow-2xl animate-slide-in';
+      alerta.innerHTML = `
+        <div class="flex items-center space-x-3">
+          <span class="text-2xl">⚠️</span>
+          <div>
+            <p class="font-bold">Dispositivo Desconectado</p>
+            <p class="text-sm">El ESP32 perdió conexión</p>
+          </div>
+        </div>
+      `;
+    } else {
+      alerta.className = 'fixed top-4 right-4 z-50 bg-yellow-500 text-white px-6 py-4 rounded-lg shadow-2xl animate-slide-in';
+      alerta.innerHTML = `
+        <div class="flex items-center space-x-3">
+          <span class="text-2xl">💧</span>
+          <div>
+            <p class="font-bold">Sin Agua</p>
+            <p class="text-sm">Tanque vacío, recarga necesaria</p>
+          </div>
+        </div>
+      `;
+    }
+
+    setTimeout(() => {
+      alerta.className = 'fixed top-4 right-4 z-50 hidden';
+    }, 5000);
+  }
+
+  function cambiarFondo(estado: string, nivelAgua: number): void {
+    const main = document.getElementById('mainContainer');
+    if (!main) return;
+
+    const offline = estado === 'offline';
+    const sinAgua = nivelAgua <= 0;
+
+    if (offline && sinAgua) {
+      main.className = 'px-4 py-6 pb-20 transition-colors duration-700 bg-red-50/40';
+    } else if (offline) {
+      main.className = 'px-4 py-6 pb-20 transition-colors duration-700 bg-red-50/30';
+    } else if (sinAgua) {
+      main.className = 'px-4 py-6 pb-20 transition-colors duration-700 bg-yellow-50/30';
+    } else {
+      main.className = 'px-4 py-6 pb-20 transition-colors duration-700';
+    }
+  }
+
+  leerSensores((datos: SensoresData | null) => {
+    if (datos) {
+      updateSensors(datos);
+      if (datos.nivel_agua !== undefined) {
+        const nivelActual = datos.nivel_agua;
+        
+        if (nivelAguaAnterior !== null && nivelAguaAnterior > 0 && nivelActual <= 0) {
+          mostrarAlerta('sinAgua');
+        }
+        
+        nivelAguaAnterior = nivelActual;
+        updateWaterLevel(nivelActual);
+        
+        const estadoActual = estadoAnterior || 'online';
+        cambiarFondo(estadoActual, nivelActual);
+      }
+    }
+  });
+
+  leerEstadoGeneral((datos: EstadoGeneralData | null) => {
+    if (datos) {
+      if (estadoAnterior !== null && estadoAnterior !== 'offline' && datos.estado === 'offline') {
+        escribirFechaOffline();
+        mostrarAlerta('offline');
+      }
+      
+      estadoAnterior = datos.estado;
+      
+      updateConnectionStatus(datos.estado, datos.fecha_offline);
+      updateMode(datos.modo_auto);
+      updateSource(datos.fuente);
+      
+      const nivelActual = nivelAguaAnterior !== null ? nivelAguaAnterior : 100;
+      cambiarFondo(datos.estado, nivelActual);
+    }
+  });
+
+  function updateConnectionStatus(estado: string, fecha?: string): void {
+    const statusDiv = document.getElementById('connectionStatus');
+    if (!statusDiv) return;
+
+    if (estado === "online") {
+      statusDiv.className = 'bg-green-50 border border-green-200 rounded-xl p-4 text-center';
+      statusDiv.innerHTML = `
+        <div class="flex items-center justify-center space-x-2">
+          <span class="text-2xl">✓</span>
+          <span class="text-green-700 text-base font-semibold">Conectado</span>
+        </div>
+      `;
+    } else {
+      statusDiv.className = 'bg-red-50 border border-red-200 rounded-xl p-4 text-center';
+      statusDiv.innerHTML = `
+        <div class="flex items-center justify-center space-x-2">
+          <span class="text-2xl">⚠️</span>
+          <span class="text-red-700 text-base font-semibold">Desconectado</span>
+        </div>
+        <p class="text-sm text-red-600 mt-2">
+          Última conexión: <span>${fecha || '--'}</span>
+        </p>
+      `;
+    }
+  }
+
+  function updateMode(isAuto: boolean): void {
+    const modeBadge = document.getElementById('modeBadge');
+    if (!modeBadge) return;
+
+    if (isAuto) {
+      modeBadge.className = 'bg-blue-50 border border-blue-200 rounded-xl p-3 text-center';
+      modeBadge.innerHTML = `
+        <div class="flex flex-col items-center space-y-1">
+          <span class="text-xl">🤖</span>
+          <span class="text-blue-700 text-sm font-semibold">Automático</span>
+        </div>
+      `;
+    } else {
+      modeBadge.className = 'bg-gray-50 border border-gray-200 rounded-xl p-3 text-center';
+      modeBadge.innerHTML = `
+        <div class="flex flex-col items-center space-y-1">
+          <span class="text-xl">👤</span>
+          <span class="text-gray-700 text-sm font-semibold">Manual</span>
+        </div>
+      `;
+    }
+  }
+
+  function updateSource(fuente: string): void {
+    const sourceBadge = document.getElementById('sourceBadge');
+    if (!sourceBadge) return;
+
+    if (fuente === "externa") {
+      sourceBadge.className = 'bg-purple-50 border border-purple-200 rounded-xl p-3 text-center';
+      sourceBadge.innerHTML = `
+        <div class="flex flex-col items-center space-y-1">
+          <span class="text-xl">⚡</span>
+          <span class="text-purple-700 text-sm font-semibold">Externa</span>
+        </div>
+      `;
+    } else {
+      sourceBadge.className = 'bg-orange-50 border border-orange-200 rounded-xl p-3 text-center';
+      sourceBadge.innerHTML = `
+        <div class="flex flex-col items-center space-y-1">
+          <span class="text-xl">🔋</span>
+          <span class="text-orange-700 text-sm font-semibold">Interna</span>
+        </div>
+      `;
+    }
+  }
+
+  function updateWaterLevel(nivel: number): void {
+    const waterLevel = document.getElementById('waterLevel');
+    if (!waterLevel) return;
+
+    if (nivel > 0) {
+      waterLevel.className = 'bg-green-50 border border-green-200 rounded-xl p-3 max-w-[200px] md:max-w-none mx-auto';
+      waterLevel.innerHTML = `
+        <div class="flex flex-col items-center space-y-1">
+          <span class="text-2xl">💦</span>
+          <span class="text-green-700 text-sm font-semibold">Hay Agua</span>
+        </div>
+      `;
+    } else {
+      waterLevel.className = 'bg-red-50 border border-red-200 rounded-xl p-3 max-w-[200px] md:max-w-none mx-auto';
+      waterLevel.innerHTML = `
+        <div class="flex flex-col items-center space-y-1">
+          <span class="text-2xl">💧</span>
+          <span class="text-red-700 text-sm font-semibold">No Hay Agua</span>
+        </div>
+      `;
+    }
+  }
+
+  function updateSensors(sensores: SensoresData): void {
+    const tempAire = document.getElementById('temp_aire');
+    const humAire = document.getElementById('hum_aire');
+    const humSuelo = document.getElementById('hum_suelo');
+    const luz = document.getElementById('luz');
+
+    if (tempAire) tempAire.textContent = sensores.temp_aire !== undefined ? `${sensores.temp_aire}°C` : "--°C";
+    if (humAire) humAire.textContent = sensores.hum_aire !== undefined ? `${sensores.hum_aire}%` : "--%";
+    if (humSuelo) humSuelo.textContent = sensores.hum_suelo !== undefined ? `${sensores.hum_suelo}%` : "--%";
+    if (luz) luz.textContent = sensores.luz !== undefined ? `${sensores.luz} %` : "-- %";
+  }
+</script>
+
+<style>
+  @keyframes slide-in {
+    from {
+      transform: translateX(400px);
+      opacity: 0;
+    }
+    to {
+      transform: translateX(0);
+      opacity: 1;
+    }
+  }
+
+  .animate-slide-in {
+    animation: slide-in 0.3s ease-out;
+  }
+</style>
